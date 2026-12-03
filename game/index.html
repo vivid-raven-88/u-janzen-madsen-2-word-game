@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDMELT — the word game where letters melt away</title>
+<link rel="stylesheet" href="style.css">
+<script src="src/words.js" defer></script>
+<script src="src/random.js" defer></script>
+<script src="src/game.js" defer></script>
+<script src="src/render.js" defer></script>
+<script src="src/input.js" defer></script>
+<script src="src/shots.js" defer></script>
+<script src="src/main.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">WORD<span class="logo-melt">MELT</span></div>
+  <div class="hud">
+    <div class="hud-item"><span class="hud-label">SCORE</span><span class="hud-value" id="hud-score">0</span></div>
+    <div class="hud-item"><span class="hud-label">ROUND</span><span class="hud-value" id="hud-round">0 / 10</span></div>
+    <div class="hud-item"><span class="hud-label">LIVES</span><span class="hud-value lives" id="hud-lives">♥♥♥</span></div>
+    <div class="hud-item"><span class="hud-label" id="hud-streak"></span></div>
+  </div>
+  <div class="top-buttons">
+    <button type="button" class="btn small" id="btn-help">HOW TO PLAY</button>
+    <button type="button" class="btn small" id="btn-restart">RESTART</button>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="melt-wrap">
+    <div class="melt-track"><div class="melt-fill" id="melt-fill"></div></div>
+    <div class="melt-label" id="melt-label">—</div>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+  <div class="points-pop" id="points-pop"></div>
+  <p class="message" id="message">The word is melting — type it before it drips away!</p>
+
+  <div class="keyboard" id="keyboard"></div>
+  <p class="hint">Type with your keyboard or click the keys — Backspace erases, Enter submits.</p>
+</main>
+
+<!-- Title screen -->
+<div class="overlay" id="overlay-title">
+  <div class="panel">
+    <h1 class="game-title">WORD<span class="logo-melt">MELT</span></h1>
+    <p class="tagline">The word game where letters melt away.</p>
+    <p class="pitch">A word appears. Its letters drip away one by one while you type.
+      Remember what melted — and spell the whole word before it is gone.</p>
+    <button type="button" class="btn big" id="btn-start">START MELTING</button>
+    <button type="button" class="btn big ghost" id="btn-howto">HOW TO PLAY</button>
+    <p class="best" id="title-best"></p>
+  </div>
+</div>
+
+<!-- How to play -->
+<div class="overlay hidden" id="overlay-howto">
+  <div class="panel">
+    <h2>HOW TO PLAY</h2>
+    <p class="twist"><strong>THE TWIST:</strong> every word MELTS while you type.
+      Letters drip away one by one — a melted letter is gone from the screen.
+      Remember it, and type the whole word before the last letter melts.</p>
+    <ol class="rules">
+      <li>A word appears in big tiles. Start typing right away.</li>
+      <li>Correct word: points for its length, a speed bonus, and a streak bonus.</li>
+      <li>Wrong guess — or a word that melts away completely — costs one life.</li>
+      <li>10 rounds, 3 lives. Words get longer and melt faster every round.</li>
+      <li>Save all 10 words to win. Lose all 3 lives and the words melt away.</li>
+    </ol>
+    <p class="controls"><strong>CONTROLS:</strong> type letters A–Z · Backspace erases ·
+      Enter submits · or click the on-screen keys with your mouse.</p>
+    <button type="button" class="btn big" id="btn-howto-close">GOT IT</button>
+  </div>
+</div>
+
+<!-- Win screen -->
+<div class="overlay hidden" id="overlay-win">
+  <div class="panel">
+    <h2 class="win-title">ALL WORDS SAVED!</h2>
+    <p class="pitch">You beat the melt. Every word made it to the page.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="win-score">0</span></div>
+      <div class="stat"><span class="stat-label">WORDS SAVED</span><span class="stat-value" id="win-saved">0 / 10</span></div>
+      <div class="stat"><span class="stat-label">BEST STREAK</span><span class="stat-value" id="win-streak">0</span></div>
+      <div class="stat"><span class="stat-label">ACCURACY</span><span class="stat-value" id="win-accuracy">0%</span></div>
+    </div>
+    <button type="button" class="btn big" id="btn-again-win">PLAY AGAIN</button>
+  </div>
+</div>
+
+<!-- Loss screen -->
+<div class="overlay hidden" id="overlay-loss">
+  <div class="panel">
+    <h2 class="loss-title">MELTED AWAY</h2>
+    <p class="pitch">Three lives dripped away. The words are puddles now.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="loss-score">0</span></div>
+      <div class="stat"><span class="stat-label">REACHED ROUND</span><span class="stat-value" id="loss-round">0 / 10</span></div>
+      <div class="stat"><span class="stat-label">WORDS SAVED</span><span class="stat-value" id="loss-saved">0 / 10</span></div>
+      <div class="stat"><span class="stat-label">BEST STREAK</span><span class="stat-value" id="loss-streak">0</span></div>
+      <div class="stat"><span class="stat-label">ACCURACY</span><span class="stat-value" id="loss-accuracy">0%</span></div>
+    </div>
+    <button type="button" class="btn big" id="btn-again-loss">TRY AGAIN</button>
+  </div>
+</div>
+</body>
+</html>
